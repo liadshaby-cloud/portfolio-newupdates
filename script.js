@@ -32,9 +32,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (mediaOpener) mediaOpener.focus();
     });
   });
-  const projectScreenshotSlides = (folder, count, projectName) =>
-    Array.from({ length: count }, (_, index) => ({
-      src: `assets/project-galleries/${folder}/${String(index + 1).padStart(2, '0')}.png`,
+  const projectScreenshotSlides = (folder, count, projectName, order = null) =>
+    (order || Array.from({ length: count }, (_, index) => index + 1)).map((imageNumber, index) => ({
+      src: `assets/project-galleries/${folder}/${String(imageNumber).padStart(2, '0')}.png`,
       alt: `${projectName} — צילום מסך ${index + 1} מתוך ${count}`
     }));
 
@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', () => {
     flight: projectScreenshotSlides('first-flight', 7, 'הטיסה הראשונה שלי'),
     learningGame: projectScreenshotSlides('learning-game', 4, 'למידה זה שם המשחק'),
     copyclick: projectScreenshotSlides('copyclick', 6, 'מיקרו־קופי'),
-    mitchabrim: projectScreenshotSlides('mitchabrim', 7, 'מתחברים')
+    mitchabrim: projectScreenshotSlides('mitchabrim', 7, 'מתחברים', [1, 7, 2, 3, 4, 5, 6])
   };
 
   document.querySelectorAll('[data-gallery]').forEach((dialog) => {
