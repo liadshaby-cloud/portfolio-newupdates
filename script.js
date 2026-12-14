@@ -26,53 +26,18 @@ document.addEventListener('DOMContentLoaded', () => {
       if (mediaOpener) mediaOpener.focus();
     });
   });
-  const projectScreenshotSlides = (folder, files, projectName) =>
-    files.map((file, index) => ({
-      src: encodeURI(`assets/תמונות פרוייקטים/${folder}/${file}`),
-      alt: `${projectName} — צילום מסך ${index + 1} מתוך ${files.length}`
+  const projectScreenshotSlides = (folder, count, projectName) =>
+    Array.from({ length: count }, (_, index) => ({
+      src: `assets/project-galleries/${folder}/${String(index + 1).padStart(2, '0')}.png`,
+      alt: `${projectName} — צילום מסך ${index + 1} מתוך ${count}`
     }));
 
   const gallerySlides = {
-    market: projectScreenshotSlides('יום בשוק', [
-      'Screenshot 2026-12-14 at 19.36.27.png',
-      'Screenshot 2026-12-14 at 19.36.40.png',
-      'Screenshot 2026-12-14 at 19.36.55.png',
-      'Screenshot 2026-12-14 at 19.38.54.png',
-      'Screenshot 2026-12-14 at 19.39.11.png',
-      'Screenshot 2026-12-14 at 19.39.40.png'
-    ], 'יום בשוק'),
-    flight: projectScreenshotSlides('הטיסה הראשונה שלי', [
-      'Screenshot 2026-12-14 at 19.00.02.png',
-      'Screenshot 2026-12-14 at 19.00.10.png',
-      'Screenshot 2026-12-14 at 19.00.28.png',
-      'Screenshot 2026-12-14 at 19.00.41.png',
-      'Screenshot 2026-12-14 at 19.01.08.png',
-      'Screenshot 2026-12-14 at 19.01.35.png',
-      'Screenshot 2026-12-14 at 19.02.40.png'
-    ], 'הטיסה הראשונה שלי'),
-    learningGame: projectScreenshotSlides('למידה זה שם המשחק', [
-      'Screenshot 2026-12-14 at 19.14.32.png',
-      'Screenshot 2026-12-14 at 19.14.58.png',
-      'Screenshot 2026-12-14 at 19.15.14.png',
-      'Screenshot 2026-12-14 at 19.16.21.png'
-    ], 'למידה זה שם המשחק'),
-    copyclick: projectScreenshotSlides('מיקרו קופי', [
-      'Screenshot 2026-12-14 at 19.10.30.png',
-      'Screenshot 2026-12-14 at 19.11.04.png',
-      'Screenshot 2026-12-14 at 19.11.19.png',
-      'Screenshot 2026-12-14 at 19.11.37.png',
-      'Screenshot 2026-12-14 at 19.11.57.png',
-      'Screenshot 2026-12-14 at 19.12.21.png'
-    ], 'מיקרו־קופי'),
-    mitchabrim: projectScreenshotSlides('מתחברים', [
-      'Screenshot 2026-12-14 at 19.24.18-Photoroom.png',
-      'Screenshot 2026-12-14 at 19.26.16-Photoroom.png',
-      'Screenshot 2026-12-14 at 19.26.25-Photoroom.png',
-      'Screenshot 2026-12-14 at 19.26.37-Photoroom.png',
-      'Screenshot 2026-12-14 at 19.26.48-Photoroom.png',
-      'Screenshot 2026-12-14 at 19.26.56-Photoroom.png',
-      '_-Photoroom.png'
-    ], 'מתחברים')
+    market: projectScreenshotSlides('market', 6, 'יום בשוק'),
+    flight: projectScreenshotSlides('first-flight', 7, 'הטיסה הראשונה שלי'),
+    learningGame: projectScreenshotSlides('learning-game', 4, 'למידה זה שם המשחק'),
+    copyclick: projectScreenshotSlides('copyclick', 6, 'מיקרו־קופי'),
+    mitchabrim: projectScreenshotSlides('mitchabrim', 7, 'מתחברים')
   };
 
   document.querySelectorAll('[data-gallery]').forEach((dialog) => {
