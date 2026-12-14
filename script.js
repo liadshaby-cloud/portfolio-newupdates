@@ -32,6 +32,18 @@ document.addEventListener('DOMContentLoaded', () => {
       alt: `צילום מסך ${index + 1} מתוך 8 של המשחק יום בשוק`,
       cropped: index < 4
     })),
+    copyclick: [
+      'רגע לפני שמסיימים — צ׳ק ליסט לבדיקת מיקרו־קופי',
+      'שאלות תרגול בנושא כפתורים והודעות בממשק',
+      'עקרונות חשובים להכיר — עשייה במיקרו־קופי',
+      'איפה נפגוש את המיקרו־קופי בכל שלבי האתר',
+      'טופס הרשמה ללימודים אקדמיים — דוגמה למיקרו־קופי',
+      'מסך הפתיחה של אתר CopyClick'
+    ].map((alt) => ({
+      src: 'assets/copyclick-gallery.webp',
+      alt,
+      sprite: true
+    })),
     flight: [
       'מסך הפתיחה של הלומדה',
       'בחירת דיילת או דייל שילוו את הלומדים בטיסה',
@@ -57,8 +69,16 @@ document.addEventListener('DOMContentLoaded', () => {
       index = (index + step + slides.length) % slides.length;
       const slide = slides[index];
       image.src = slide.src;
-      image.alt = slide.alt;
-      image.classList.toggle('gallery-image-cropped', slide.cropped);
+      image.alt = `${slide.alt} — תמונה ${index + 1} מתוך ${slides.length}`;
+      image.classList.toggle('gallery-image-cropped', Boolean(slide.cropped));
+      image.classList.toggle('gallery-sprite', Boolean(slide.sprite));
+      if (slide.sprite) {
+        image.style.width = `${slides.length * 100}%`;
+        image.style.transform = `translateX(-${index * (100 / slides.length)}%)`;
+      } else {
+        image.style.width = '';
+        image.style.transform = '';
+      }
       status.textContent = `תמונה ${index + 1} מתוך ${slides.length}`;
     }
 
