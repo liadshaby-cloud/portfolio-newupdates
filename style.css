@@ -1385,12 +1385,3 @@ body.media-dialog-open { overflow: hidden; }
   .project-card[data-index="1"] .project-btn { padding: 6px 4px; font-size: 0.8rem; }
 }
 
-
-/* CopyClick gallery: six screenshots combined into one lightweight image strip. */
-.media-gallery img.gallery-sprite {
-  display: block;
-  max-width: none;
-  height: 100%;
-  object-fit: fill;
-  transition: transform .3s ease;
-}
