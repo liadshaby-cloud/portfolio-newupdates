@@ -113,7 +113,10 @@
                   <p class="project-desc">אפיון ועיצוב אתר בנושא מיקרו־קופי, כחלק מפרויקט צוות.</p>
                   <p class="project-tool" lang="en" dir="ltr">Figma</p>
                 </div>
-                <a href="https://www.figma.com/proto/z8AJugEPy6FzD2UMXb1seu/%D7%90%D7%AA%D7%A8-%D7%A7%D7%95%D7%A4%D7%99-%D7%A7%D7%9C%D7%99%D7%A7---%D7%A9%D7%99%D7%A8%D7%94-%D7%96%D7%A7%D7%94%D7%99%D7%99%D7%9D-%D7%91%D7%99%D7%95%D7%A8%D7%A7%D7%95%D7%91--%D7%91%D7%A8-%D7%9B%D7%94%D7%9F-%D7%95%D7%9C%D7%99%D7%A2%D7%93-%D7%A9%D7%90%D7%91%D7%99?node-id=1217-2465&starting-point-node-id=1217%3A2465&t=mtmF3NvAncsgPq4k-1" target="_blank" rel="noopener noreferrer" class="project-card-link" aria-label="פתיחת הפרויקט CopyClick ב-Figma בחלון חדש"><span>לצפייה בפרויקט</span><span aria-hidden="true">↗</span></a>
+                <div class="storyline-actions">
+                  <a href="https://www.figma.com/proto/z8AJugEPy6FzD2UMXb1seu/%D7%90%D7%AA%D7%A8-%D7%A7%D7%95%D7%A4%D7%99-%D7%A7%D7%9C%D7%99%D7%A7---%D7%A9%D7%99%D7%A8%D7%94-%D7%96%D7%A7%D7%94%D7%99%D7%99%D7%9D-%D7%91%D7%99%D7%95%D7%A8%D7%A7%D7%95%D7%91--%D7%91%D7%A8-%D7%9B%D7%94%D7%9F-%D7%95%D7%9C%D7%99%D7%A2%D7%93-%D7%A9%D7%90%D7%91%D7%99?node-id=1217-2465&starting-point-node-id=1217%3A2465&t=mtmF3NvAncsgPq4k-1" target="_blank" rel="noopener noreferrer" class="project-card-link" aria-label="פתיחת הפרויקט CopyClick ב-Figma בחלון חדש"><span>לצפייה בפרויקט</span><span aria-hidden="true">↗</span></a>
+                  <button type="button" class="project-card-link" data-media-dialog="copyclickGalleryDialog" aria-haspopup="dialog" aria-label="פתיחת גלריית התמונות של CopyClick">גלריית תמונות</button>
+                </div>
               </article>
 
           <article class="project-card" data-index="4">
@@ -406,6 +409,21 @@
     </div>
   </dialog>
 
-  <script src="script.js?v=20261214-26"></script>
+  <dialog class="media-dialog" id="copyclickGalleryDialog" aria-labelledby="copyclickGalleryTitle" data-gallery="copyclick">
+    <div class="media-dialog-header">
+      <h2 id="copyclickGalleryTitle">CopyClick — גלריית תמונות</h2>
+      <button type="button" class="media-close" data-close-dialog aria-label="סגירת הגלריה" autofocus>×</button>
+    </div>
+    <div class="media-gallery">
+      <img class="gallery-sprite" src="assets/copyclick-gallery.webp" alt="CopyClick — צילום מסך 1 מתוך 6" loading="lazy">
+    </div>
+    <div class="gallery-navigation">
+      <button type="button" class="media-icon-button" data-gallery-previous dir="ltr" aria-label="התמונה הקודמת">›</button>
+      <span data-gallery-status aria-live="polite">תמונה 1 מתוך 6</span>
+      <button type="button" class="media-icon-button" data-gallery-next dir="ltr" aria-label="התמונה הבאה">‹</button>
+    </div>
+  </dialog>
+
+  <script src="script.js?v=20261214-27"></script>
 </body>
 </html>
