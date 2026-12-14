@@ -82,6 +82,11 @@ document.addEventListener('DOMContentLoaded', () => {
       status.textContent = `תמונה ${index + 1} מתוך ${slides.length}`;
     }
 
+    if (slides[0].sprite) {
+      image.style.width = `${slides.length * 100}%`;
+      image.style.transform = 'translateX(0)';
+    }
+
     dialog.querySelector('[data-gallery-previous]').addEventListener('click', () => moveGallery(-1));
     dialog.querySelector('[data-gallery-next]').addEventListener('click', () => moveGallery(1));
     dialog.addEventListener('keydown', (event) => {
