@@ -26,22 +26,50 @@ document.addEventListener('DOMContentLoaded', () => {
       if (mediaOpener) mediaOpener.focus();
     });
   });
-  let galleryIndex = 0;
-  function moveGallery(step) {
-    galleryIndex = (galleryIndex + step + 8) % 8;
-    const image = document.getElementById('galleryImage');
-    image.src = `assets/yom-bashuk/screenshot-${String(galleryIndex + 1).padStart(2, '0')}.jpg?v=20261116-1`;
-    image.classList.toggle('gallery-image-cropped', galleryIndex < 4);
-    image.alt = `צילום מסך ${galleryIndex + 1} מתוך 8 של המשחק יום בשוק`;
-    document.getElementById('galleryStatus').textContent = `תמונה ${galleryIndex + 1} מתוך 8`;
-  }
-  document.getElementById('galleryPrevious').addEventListener('click', () => moveGallery(-1));
-  document.getElementById('galleryNext').addEventListener('click', () => moveGallery(1));
-  document.getElementById('galleryDialog').addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      event.preventDefault();
-      moveGallery(event.key === 'ArrowLeft' ? 1 : -1);
+  const gallerySlides = {
+    market: Array.from({ length: 8 }, (_, index) => ({
+      src: `assets/yom-bashuk/screenshot-${String(index + 1).padStart(2, '0')}.jpg?v=20261116-1`,
+      alt: `צילום מסך ${index + 1} מתוך 8 של המשחק יום בשוק`,
+      cropped: index < 4
+    })),
+    flight: [
+      'מסך הפתיחה של הלומדה',
+      'בחירת דיילת או דייל שילוו את הלומדים בטיסה',
+      'כרטיסיות שאלות נפוצות לקראת הטיסה',
+      'תרגיל גרירה לבחירת פריטים לאריזה במזוודה',
+      'מילוי כרטיס טיסה ובחירת יעד',
+      'שאלת תרגול על מי ארז את המזוודה',
+      'איסוף המזוודה ממסוע הכבודה לאחר הנחיתה'
+    ].map((alt, index) => ({
+      src: `assets/first-flight/screenshot-${String(index + 1).padStart(2, '0')}.webp`,
+      alt,
+      cropped: false
+    }))
+  };
+
+  document.querySelectorAll('[data-gallery]').forEach((dialog) => {
+    const slides = gallerySlides[dialog.dataset.gallery];
+    const image = dialog.querySelector('.media-gallery img');
+    const status = dialog.querySelector('[data-gallery-status]');
+    let index = 0;
+
+    function moveGallery(step) {
+      index = (index + step + slides.length) % slides.length;
+      const slide = slides[index];
+      image.src = slide.src;
+      image.alt = slide.alt;
+      image.classList.toggle('gallery-image-cropped', slide.cropped);
+      status.textContent = `תמונה ${index + 1} מתוך ${slides.length}`;
     }
+
+    dialog.querySelector('[data-gallery-previous]').addEventListener('click', () => moveGallery(-1));
+    dialog.querySelector('[data-gallery-next]').addEventListener('click', () => moveGallery(1));
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        moveGallery(event.key === 'ArrowLeft' ? 1 : -1);
+      }
+    });
   });
 
   /* ==========================================

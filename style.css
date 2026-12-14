@@ -1257,6 +1257,22 @@ body.a11y-high-contrast .project-card-link { border-color: #FFFF00; background: 
 }
 
 /* Native modal media. */
+.storyline-actions {
+  order: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.storyline-actions .project-card-link::after { content: none; }
+.storyline-actions .project-card-link:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.storyline-actions button { font-family: inherit; cursor: pointer; }
+
 .project-card[data-index="1"] .project-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1318,7 +1334,7 @@ body.media-dialog-open { overflow: hidden; }
 .media-icon-button:hover { background: var(--purple-border); }
 
 .media-dialog iframe,
-.game-gallery {
+.media-gallery {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -1330,19 +1346,19 @@ body.media-dialog-open { overflow: hidden; }
   background: #101020;
 }
 
-.game-gallery {
+.media-gallery {
   overflow: hidden;
   background: var(--purple-card-bg);
 }
 
-.game-gallery img {
+.media-gallery img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
-.game-gallery .gallery-image-cropped {
+.media-gallery .gallery-image-cropped {
   object-fit: cover;
   object-position: center 63%;
 }

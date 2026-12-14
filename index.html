@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261214-25">
+  <link rel="stylesheet" href="style.css?v=20261214-26">
 </head>
 <body>
 
@@ -86,7 +86,10 @@
                   <p class="project-desc">עיצוב ופיתוח לומדה אינטראקטיבית להיכרות עם חוויית הטיסה הראשונה.</p>
                   <p class="project-tool" lang="en" dir="ltr">Storyline</p>
                 </div>
-                <a href="https://360.articulate.com/review/content/718f3872-4d9f-47a2-988c-d3a18cc1d208/review" target="_blank" rel="noopener noreferrer" class="project-card-link" aria-label="פתיחת הלומדה הטיסה הראשונה שלי בחלון חדש"><span>לצפייה בפרויקט</span><span aria-hidden="true">↗</span></a>
+                <div class="storyline-actions">
+                  <a href="https://360.articulate.com/review/content/718f3872-4d9f-47a2-988c-d3a18cc1d208/review" target="_blank" rel="noopener noreferrer" class="project-card-link" aria-label="פתיחת הלומדה הטיסה הראשונה שלי בחלון חדש"><span>לצפייה בפרויקט</span><span aria-hidden="true">↗</span></a>
+                  <button type="button" class="project-card-link" data-media-dialog="flightGalleryDialog" aria-haspopup="dialog" aria-label="גלריית תמונות של הטיסה הראשונה שלי">גלריית תמונות</button>
+                </div>
               </article>
 
           <article class="project-card" data-index="2">
@@ -373,21 +376,36 @@
     <p class="media-footer"><a href="https://drive.google.com/file/d/1I2KaAdaKEy0TdSFnzEmrDOgk1ibSRCV9/view?usp=sharing" target="_blank" rel="noopener">פתיחת הסרטון ישירות</a></p>
   </dialog>
 
-  <dialog class="media-dialog" id="galleryDialog" aria-labelledby="galleryTitle">
+  <dialog class="media-dialog" id="galleryDialog" aria-labelledby="galleryTitle" data-gallery="market">
     <div class="media-dialog-header">
       <h2 id="galleryTitle">יום בשוק — גלריית תמונות</h2>
       <button type="button" class="media-close" data-close-dialog aria-label="סגירת הגלריה" autofocus>×</button>
     </div>
-    <div class="game-gallery">
-      <img id="galleryImage" class="gallery-image-cropped" src="assets/yom-bashuk/screenshot-01.jpg?v=20261116-2" alt="צילום מסך 1 מתוך 8 של המשחק יום בשוק">
+    <div class="media-gallery">
+      <img class="gallery-image-cropped" src="assets/yom-bashuk/screenshot-01.jpg?v=20261116-2" alt="צילום מסך 1 מתוך 8 של המשחק יום בשוק">
     </div>
     <div class="gallery-navigation">
-      <button type="button" class="media-icon-button" id="galleryPrevious" dir="ltr" aria-label="התמונה הקודמת">›</button>
-      <span id="galleryStatus" aria-live="polite">תמונה 1 מתוך 8</span>
-      <button type="button" class="media-icon-button" id="galleryNext" dir="ltr" aria-label="התמונה הבאה">‹</button>
+      <button type="button" class="media-icon-button" data-gallery-previous dir="ltr" aria-label="התמונה הקודמת">›</button>
+      <span data-gallery-status aria-live="polite">תמונה 1 מתוך 8</span>
+      <button type="button" class="media-icon-button" data-gallery-next dir="ltr" aria-label="התמונה הבאה">‹</button>
     </div>
   </dialog>
 
-  <script src="script.js?v=20261214-25"></script>
+  <dialog class="media-dialog" id="flightGalleryDialog" aria-labelledby="flightGalleryTitle" data-gallery="flight">
+    <div class="media-dialog-header">
+      <h2 id="flightGalleryTitle">הטיסה הראשונה שלי — גלריית תמונות</h2>
+      <button type="button" class="media-close" data-close-dialog aria-label="סגירת הגלריה" autofocus>×</button>
+    </div>
+    <div class="media-gallery">
+      <img src="assets/first-flight/screenshot-01.webp" alt="מסך הפתיחה של הלומדה" loading="lazy">
+    </div>
+    <div class="gallery-navigation">
+      <button type="button" class="media-icon-button" data-gallery-previous dir="ltr" aria-label="התמונה הקודמת">›</button>
+      <span data-gallery-status aria-live="polite">תמונה 1 מתוך 7</span>
+      <button type="button" class="media-icon-button" data-gallery-next dir="ltr" aria-label="התמונה הבאה">‹</button>
+    </div>
+  </dialog>
+
+  <script src="script.js?v=20261214-26"></script>
 </body>
 </html>
