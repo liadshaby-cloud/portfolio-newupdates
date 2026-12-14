@@ -26,37 +26,53 @@ document.addEventListener('DOMContentLoaded', () => {
       if (mediaOpener) mediaOpener.focus();
     });
   });
+  const projectScreenshotSlides = (folder, files, projectName) =>
+    files.map((file, index) => ({
+      src: encodeURI(`assets/תמונות פרוייקטים/${folder}/${file}`),
+      alt: `${projectName} — צילום מסך ${index + 1} מתוך ${files.length}`
+    }));
+
   const gallerySlides = {
-    market: Array.from({ length: 8 }, (_, index) => ({
-      src: `assets/yom-bashuk/screenshot-${String(index + 1).padStart(2, '0')}.jpg?v=20261116-1`,
-      alt: `צילום מסך ${index + 1} מתוך 8 של המשחק יום בשוק`,
-      cropped: index < 4
-    })),
-    copyclick: [
-      'רגע לפני שמסיימים — צ׳ק ליסט לבדיקת מיקרו־קופי',
-      'שאלות תרגול בנושא כפתורים והודעות בממשק',
-      'עקרונות חשובים להכיר — עשייה במיקרו־קופי',
-      'איפה נפגוש את המיקרו־קופי בכל שלבי האתר',
-      'טופס הרשמה ללימודים אקדמיים — דוגמה למיקרו־קופי',
-      'מסך הפתיחה של אתר CopyClick'
-    ].map((alt) => ({
-      src: 'assets/copyclick-gallery.webp',
-      alt,
-      sprite: true
-    })),
-    flight: [
-      'מסך הפתיחה של הלומדה',
-      'בחירת דיילת או דייל שילוו את הלומדים בטיסה',
-      'כרטיסיות שאלות נפוצות לקראת הטיסה',
-      'תרגיל גרירה לבחירת פריטים לאריזה במזוודה',
-      'מילוי כרטיס טיסה ובחירת יעד',
-      'שאלת תרגול על מי ארז את המזוודה',
-      'איסוף המזוודה ממסוע הכבודה לאחר הנחיתה'
-    ].map((alt, index) => ({
-      src: `assets/first-flight/screenshot-${String(index + 1).padStart(2, '0')}.webp`,
-      alt,
-      cropped: false
-    }))
+    market: projectScreenshotSlides('יום בשוק', [
+      'Screenshot 2026-12-14 at 19.36.27.png',
+      'Screenshot 2026-12-14 at 19.36.40.png',
+      'Screenshot 2026-12-14 at 19.36.55.png',
+      'Screenshot 2026-12-14 at 19.38.54.png',
+      'Screenshot 2026-12-14 at 19.39.11.png',
+      'Screenshot 2026-12-14 at 19.39.40.png'
+    ], 'יום בשוק'),
+    flight: projectScreenshotSlides('הטיסה הראשונה שלי', [
+      'Screenshot 2026-12-14 at 19.00.02.png',
+      'Screenshot 2026-12-14 at 19.00.10.png',
+      'Screenshot 2026-12-14 at 19.00.28.png',
+      'Screenshot 2026-12-14 at 19.00.41.png',
+      'Screenshot 2026-12-14 at 19.01.08.png',
+      'Screenshot 2026-12-14 at 19.01.35.png',
+      'Screenshot 2026-12-14 at 19.02.40.png'
+    ], 'הטיסה הראשונה שלי'),
+    learningGame: projectScreenshotSlides('למידה זה שם המשחק', [
+      'Screenshot 2026-12-14 at 19.14.32.png',
+      'Screenshot 2026-12-14 at 19.14.58.png',
+      'Screenshot 2026-12-14 at 19.15.14.png',
+      'Screenshot 2026-12-14 at 19.16.21.png'
+    ], 'למידה זה שם המשחק'),
+    copyclick: projectScreenshotSlides('מיקרו קופי', [
+      'Screenshot 2026-12-14 at 19.10.30.png',
+      'Screenshot 2026-12-14 at 19.11.04.png',
+      'Screenshot 2026-12-14 at 19.11.19.png',
+      'Screenshot 2026-12-14 at 19.11.37.png',
+      'Screenshot 2026-12-14 at 19.11.57.png',
+      'Screenshot 2026-12-14 at 19.12.21.png'
+    ], 'מיקרו־קופי'),
+    mitchabrim: projectScreenshotSlides('מתחברים', [
+      'Screenshot 2026-12-14 at 19.24.18-Photoroom.png',
+      'Screenshot 2026-12-14 at 19.26.16-Photoroom.png',
+      'Screenshot 2026-12-14 at 19.26.25-Photoroom.png',
+      'Screenshot 2026-12-14 at 19.26.37-Photoroom.png',
+      'Screenshot 2026-12-14 at 19.26.48-Photoroom.png',
+      'Screenshot 2026-12-14 at 19.26.56-Photoroom.png',
+      '_-Photoroom.png'
+    ], 'מתחברים')
   };
 
   document.querySelectorAll('[data-gallery]').forEach((dialog) => {
@@ -65,27 +81,23 @@ document.addEventListener('DOMContentLoaded', () => {
     const status = dialog.querySelector('[data-gallery-status]');
     let index = 0;
 
-    function moveGallery(step) {
-      index = (index + step + slides.length) % slides.length;
+    function renderGallerySlide() {
       const slide = slides[index];
       image.src = slide.src;
-      image.alt = `${slide.alt} — תמונה ${index + 1} מתוך ${slides.length}`;
+      image.alt = slide.alt;
       image.classList.toggle('gallery-image-cropped', Boolean(slide.cropped));
-      image.classList.toggle('gallery-sprite', Boolean(slide.sprite));
-      if (slide.sprite) {
-        image.style.width = `${slides.length * 100}%`;
-        image.style.transform = `translateX(-${index * (100 / slides.length)}%)`;
-      } else {
-        image.style.width = '';
-        image.style.transform = '';
-      }
+      image.classList.remove('gallery-sprite');
+      image.style.width = '';
+      image.style.transform = '';
       status.textContent = `תמונה ${index + 1} מתוך ${slides.length}`;
     }
 
-    if (slides[0].sprite) {
-      image.style.width = `${slides.length * 100}%`;
-      image.style.transform = 'translateX(0)';
+    function moveGallery(step) {
+      index = (index + step + slides.length) % slides.length;
+      renderGallerySlide();
     }
+
+    renderGallerySlide();
 
     dialog.querySelector('[data-gallery-previous]').addEventListener('click', () => moveGallery(-1));
     dialog.querySelector('[data-gallery-next]').addEventListener('click', () => moveGallery(1));
