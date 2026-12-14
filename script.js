@@ -1,4 +1,10 @@
 document.addEventListener('DOMContentLoaded', () => {
+  // Remove the obsolete specification-document action from the Day at the Market card.
+  const marketCard = document.querySelector('.project-card.project-featured');
+  marketCard?.querySelectorAll('a, button').forEach((action) => {
+    if (action.textContent.trim() === 'מסמך אפיון') action.remove();
+  });
+
   // Native dialogs provide focus trapping, Escape dismissal and an inert background.
   const mediaDialogs = document.querySelectorAll('.media-dialog');
   const gameplayVideo = document.getElementById('gameplayVideo');
